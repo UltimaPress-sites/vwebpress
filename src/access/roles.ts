@@ -1,7 +1,7 @@
 import type { Access, FieldAccess } from 'payload'
 
 /**
- * UltimaPress roles, same idea as WordPress:
+ * VWebPress roles, same idea as WordPress:
  * - admin: everything, including users and site settings
  * - editor: all pages, posts, media and comments
  * - author: writes and edits their own posts, uploads media

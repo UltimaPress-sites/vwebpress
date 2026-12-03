@@ -1,6 +1,6 @@
 #!/bin/sh
 # Generates any missing secret once and keeps it on the data volume,
-# so UltimaPress works with zero configuration and survives restarts.
+# so VWebPress works with zero configuration and survives restarts.
 # Database migrations run automatically when the app starts.
 set -e
 mkdir -p /app/data

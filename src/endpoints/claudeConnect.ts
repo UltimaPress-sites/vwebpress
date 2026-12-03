@@ -60,7 +60,7 @@ export const claudeConnectEndpoint: Endpoint = {
     const url = `${site}/api/mcp?key=${key}`
     return Response.json({
       url,
-      claudeCode: `claude mcp add --transport http ultimapress "${url}"`,
+      claudeCode: `claude mcp add --transport http vwebpress "${url}"`,
       https: site.startsWith('https://'),
     })
   },

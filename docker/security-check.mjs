@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * UltimaPress security check.
+ * VWebPress security check.
  *
  * Reads a site's source code and looks for the mistakes that most often open a
  * website to attackers: actions anyone can call without logging in, visitor input
@@ -362,7 +362,7 @@ export async function checkPackages(dir) {
  * The optional Deep check: the Opengrep scanner with the security rules in
  * docker/deep-check-rules.yaml. It follows code more closely than the rules above, so it
  * finds more, with more false alarms. To keep that useful it only reports what is new
- * compared with the official UltimaPress code (`baseline`), which is checked before release.
+ * compared with the official VWebPress code (`baseline`), which is checked before release.
  *   critical: rule severity ERROR with medium or high confidence (stops an update)
  *   warning:  any other ERROR rule, medium or high confidence, or a high likelihood
  *   hint:     the rest, only counted
@@ -527,7 +527,7 @@ export async function scanSecurity(dir, { packages = true, deep = null, official
     }
   }
   let pkgs = packages ? await checkPackages(root) : { checked: false, reason: 'Skipped.' }
-  // Known issues in UltimaPress's own packages are fixed by UltimaPress updates, not by the
+  // Known issues in VWebPress's own packages are fixed by VWebPress updates, not by the
   // owner: only keep the ones that come from packages added or changed for this site.
   if (pkgs.checked && official) {
     const same = path.resolve(official) === root
@@ -552,7 +552,7 @@ export async function scanSecurity(dir, { packages = true, deep = null, official
       deepResult = { ran: false, error: e.message }
     }
   }
-  // Lines the official UltimaPress marks safe are not the owner's concern: only list the ones
+  // Lines the official VWebPress marks safe are not the owner's concern: only list the ones
   // in code that was added or changed for this site.
   let ownSafe = safe
   if (official && path.resolve(official) !== root) {
@@ -584,7 +584,7 @@ export function forClaude(result) {
   const list = [...result.critical, ...result.warnings]
   if (!list.length) return ''
   return [
-    'The UltimaPress security check found these problems in my site’s code. Please fix them, run `node docker/security-check.mjs` until it reports no critical problems, then ship again.',
+    'The VWebPress security check found these problems in my site’s code. Please fix them, run `node docker/security-check.mjs` until it reports no critical problems, then ship again.',
     '',
     ...list.map(
       (f, i) => `${i + 1}. [${f.severity}] ${f.title}\n   ${f.file}:${f.line}\n   ${f.code}\n   How to fix: ${f.fix}`,
@@ -615,7 +615,7 @@ export function report(result) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2)
   const dir = args.find((a) => !a.startsWith('--')) || process.cwd()
-  // --deep=<path to opengrep> [--official=<official UltimaPress folder to compare with>]
+  // --deep=<path to opengrep> [--official=<official VWebPress folder to compare with>]
   const opt = (name) => args.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3)
   let deep = null
   if (opt('deep')) deep = { bin: opt('deep'), baseline: opt('official') ? await deepBaseline(opt('official'), opt('deep')) : [] }

@@ -62,8 +62,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <link href={icon} rel="icon" />
         ) : (
           <>
-            <link href="/favicon.ico" rel="icon" sizes="any" />
-            <link href="/apple-touch-icon.png" rel="apple-touch-icon" />
+            <link href="/brand/vwebpress-mark.svg" rel="icon" sizes="any" />
+            <link href="/brand/vwebpress-mark.svg" rel="apple-touch-icon" />
           </>
         )}
         <style
@@ -102,7 +102,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings()
-  const siteTitle = settings.siteTitle || 'UltimaPress'
+  const siteTitle = settings.siteTitle || 'VWebPress'
 
   return {
     metadataBase: new URL(getServerSideURL()),

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# UltimaPress installer for a VPS where you have uploaded this folder
-# (for example from ultimapress.zip or a git clone you customised with Claude).
+# VWebPress installer for a VPS where you have uploaded this folder
+# (for example from vwebpress.zip or a git clone you customised with Claude).
 # Builds from this folder. For a one-click install with no files at all, use
-# Deploy on Hostinger (Docker Manager > Compose from URL) as shown in README.md.
+# Deploy on Coolify (see vwebpress-compose) as shown in README.md.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -10,7 +10,7 @@ bold() { printf '\033[1m%s\033[0m\n' "$*"; }
 info() { printf '  %s\n' "$*"; }
 COMPOSE="docker compose -f docker-compose.yml -f docker-compose.build.yml"
 
-bold "UltimaPress installer"
+bold "VWebPress installer"
 echo
 
 if ! command -v docker >/dev/null 2>&1; then
@@ -34,7 +34,7 @@ else
   info "Settings saved to .env"
 fi
 
-bold "Building and starting UltimaPress (the first build takes a few minutes)..."
+bold "Building and starting VWebPress (the first build takes a few minutes)..."
 $COMPOSE up -d --build
 
 bold "Waiting for the site to come online..."
@@ -48,7 +48,7 @@ done
 DOMAIN=$(grep '^DOMAIN=' .env | cut -d= -f2-)
 if [ -n "$DOMAIN" ]; then URL="https://${DOMAIN}"; else URL="http://$(hostname -I 2>/dev/null | awk '{print $1}')"; fi
 echo
-bold "UltimaPress is live."
+bold "VWebPress is live."
 info "Create your admin account:  ${URL}/admin"
 info "Your website:               ${URL}"
 info "Back up:   ./scripts/backup.sh"

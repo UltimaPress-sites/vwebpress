@@ -15,7 +15,7 @@ export const emailTestEndpoint: Endpoint = {
     try {
       const result = (await req.payload.sendEmail({
         to,
-        subject: 'Test email from your UltimaPress site',
+        subject: 'Test email from your VWebPress site',
         html: '<p>It works. Your site can send email.</p><p>This was sent from Settings &gt; Email, backups and keys.</p>',
       })) as { logged?: boolean } | undefined
       if (result && result.logged) {

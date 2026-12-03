@@ -15,7 +15,7 @@ read -rp "This replaces the current site content with $SRC. Type RESTORE to cont
 [ "$OK" = "RESTORE" ] || { echo "Cancelled."; exit 1; }
 
 echo "Restoring database..."
-docker compose exec -T db pg_restore -U ultimapress -d ultimapress --clean --if-exists --no-owner < "$SRC/database.dump"
+docker compose exec -T db pg_restore -U vwebpress -d vwebpress --clean --if-exists --no-owner < "$SRC/database.dump"
 
 if [ -f "$SRC/media.tar.gz" ]; then
   echo "Restoring media..."

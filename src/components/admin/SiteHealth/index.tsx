@@ -117,7 +117,7 @@ async function runChecks(payload: Payload, admin: string): Promise<Check[]> {
       checks.push({ status: 'good', title: 'The security check passed', detail: 'No problems found in your site’s code.' })
     }
     if (live?.packages.counts && live.packages.counts.critical > 0) {
-      checks.push({ status: 'warn', title: `${live.packages.counts.critical} package(s) with a critical known vulnerability`, detail: 'Update UltimaPress, or ask Claude to update the packages.', href: `${admin}/security`, action: 'See packages' })
+      checks.push({ status: 'warn', title: `${live.packages.counts.critical} package(s) with a critical known vulnerability`, detail: 'Update VWebPress, or ask Claude to update the packages.', href: `${admin}/security`, action: 'See packages' })
     }
   } catch {
     /* the check is not available here */
@@ -143,9 +143,9 @@ async function runChecks(payload: Payload, admin: string): Promise<Check[]> {
   const current = upVersion()
   const update = await availableUpdate()
   if (update) {
-    checks.push({ status: 'warn', title: `UltimaPress ${update} is available`, detail: `You have version ${current}. Your own features are kept when you update.`, href: updateHref(), action: 'Update' })
+    checks.push({ status: 'warn', title: `VWebPress ${update} is available`, detail: `You have version ${current}. Your own features are kept when you update.`, href: updateHref(), action: 'Update' })
   } else {
-    checks.push({ status: 'good', title: current ? `UltimaPress ${current}` : 'UltimaPress', detail: 'The version installed on this site. No newer release found.', href: RELEASES_URL, action: 'Releases' })
+    checks.push({ status: 'good', title: current ? `VWebPress ${current}` : 'VWebPress', detail: 'The version installed on this site. No newer release found.', href: RELEASES_URL, action: 'Releases' })
   }
 
   return checks

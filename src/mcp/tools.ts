@@ -290,7 +290,7 @@ export const ultimaPressTools: Tool[] = [
   },
 ]
 
-export const ultimaPressInstructions = `You are connected to an UltimaPress website (a WordPress alternative).
+export const ultimaPressInstructions = `You are connected to an VWebPress website (a WordPress alternative).
 
 How the site is put together
 - Pages are a hero plus blocks in "layout". Read a page with findPages before changing it, and keep blocks you are not changing.

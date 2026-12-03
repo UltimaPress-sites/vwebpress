@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Send this folder to your UltimaPress site ("put it live").
+ * Send this folder to your VWebPress site ("put it live").
  *
  *   First time:  node scripts/ship.mjs --site https://your-site.com --key up_deploy_...
  *                (the line shown in your admin under Build > Site code)
@@ -18,7 +18,7 @@ import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const configFile = path.join(root, '.ultimapress-deploy.json')
+const configFile = path.join(root, '.vwebpress-deploy.json')
 const args = process.argv.slice(2)
 const arg = (name) => {
   const i = args.indexOf(`--${name}`)
@@ -41,7 +41,7 @@ if (!site || !key) {
 }
 if (arg('site') || arg('key')) {
   fs.writeFileSync(configFile, JSON.stringify({ site, key }, null, 2))
-  console.log('Saved your site and deploy key in .ultimapress-deploy.json (keep that file private).')
+  console.log('Saved your site and deploy key in .vwebpress-deploy.json (keep that file private).')
 }
 
 // Security check first: the site runs the same check and refuses critical problems,
@@ -68,7 +68,7 @@ const SKIP = new Set([
   'backups',
   'test-results',
   'playwright-report',
-  '.ultimapress-deploy.json',
+  '.vwebpress-deploy.json',
   'tsconfig.tsbuildinfo',
 ])
 const entries = fs
@@ -77,7 +77,7 @@ const entries = fs
   .filter((name) => !/^\.env(\..+)?$/.test(name) || name === '.env.example')
   .filter((name) => !/\.(zip|tgz)$/i.test(name))
 
-const archiveName = `ultimapress-${Date.now()}.tgz`
+const archiveName = `vwebpress-${Date.now()}.tgz`
 const archive = path.join(os.tmpdir(), archiveName)
 
 console.log('Packing your site…')

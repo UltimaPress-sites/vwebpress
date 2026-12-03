@@ -19,7 +19,7 @@ export const homeStatic: RequiredDataFromCollectionSlug<'pages'> = {
                 format: 0,
                 mode: 'normal',
                 style: '',
-                text: 'Welcome to UltimaPress',
+                text: 'Welcome to VWebPress',
                 version: 1,
               },
             ],
@@ -80,7 +80,7 @@ export const homeStatic: RequiredDataFromCollectionSlug<'pages'> = {
     },
   },
   meta: {
-    description: 'A website built with UltimaPress.',
+    description: 'A website built with VWebPress.',
     title: 'Home',
   },
   title: 'Home',

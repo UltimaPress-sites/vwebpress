@@ -1,5 +1,5 @@
 /**
- * The Spine: UltimaPress's admin menu.
+ * The Spine: VWebPress's admin menu.
  *
  * Every collection and global lands under one node, chosen by its `admin.group`:
  *   'Write' | 'Media' | 'Design' | 'Grow' | 'Build' | 'Settings'

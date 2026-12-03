@@ -97,7 +97,7 @@ export function UpdateButton({ target, docker, href }: { target: string; docker:
       </button>
       {open && (
         <form className="up-dash__update-pop" onSubmit={start}>
-          <strong>Update to UltimaPress {target}</strong>
+          <strong>Update to VWebPress {target}</strong>
           <span>
             Your content is backed up first and your own features are kept. The site only switches over
             if the new version starts. It takes a few minutes.

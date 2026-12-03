@@ -52,7 +52,7 @@ type Ask =
   | { kind: 'upgrade'; to: string }
   | { kind: 'auto'; enabled: boolean }
 
-const STARTER = 'Read CLAUDE.md first. Then add to my UltimaPress site: '
+const STARTER = 'Read CLAUDE.md first. Then add to my VWebPress site: '
 
 const when = (iso?: string) => {
   if (!iso) return ''
@@ -66,13 +66,13 @@ const TITLES: Record<Ask['kind'], string> = {
   staged: 'Put the update from Claude live',
   revert: 'Go back',
   key: 'Create a deploy key',
-  upgrade: 'Update UltimaPress',
+  upgrade: 'Update VWebPress',
   auto: 'Automatic updates',
 }
 const JOB_TITLES: Record<Job['kind'], [string, string]> = {
   deploy: ['Putting your new version live', 'Your new version is live'],
   revert: ['Going back', 'Done: the site went back'],
-  upgrade: ['Updating UltimaPress', 'UltimaPress is up to date'],
+  upgrade: ['Updating VWebPress', 'VWebPress is up to date'],
 }
 
 export function SiteCodeClient() {
@@ -200,7 +200,7 @@ export function SiteCodeClient() {
       <section className="up-build__card">
         <h2>Not available here</h2>
         <p className="up-build__sub up-code__plain">
-          Site code updates work on a site installed with Docker: the Deploy on Hostinger button or{' '}
+          Site code updates work on a site installed with Docker: Coolify or{' '}
           <code>install.sh</code>. This site is running another way (for example <code>pnpm dev</code>
           ), where you change the files directly.
         </p>
@@ -222,7 +222,7 @@ export function SiteCodeClient() {
           </span>
         ) : (
           <span>
-            Running the <strong>official UltimaPress</strong>, as installed.
+            Running the <strong>official VWebPress</strong>, as installed.
           </span>
         )}
       </p>
@@ -257,7 +257,7 @@ export function SiteCodeClient() {
               <h2>{JOB_TITLES[job.kind][1]}</h2>
               {job.upgrade && (
                 <p className="up-build__sub">
-                  Your site now runs UltimaPress {job.upgrade.to}, with all your own features.
+                  Your site now runs VWebPress {job.upgrade.to}, with all your own features.
                 </p>
               )}
               {(job.upgrade?.notes || []).length > 0 && (
@@ -344,9 +344,9 @@ export function SiteCodeClient() {
 
       {update?.current && !running && (
         <section className={`up-build__card${update.available ? ' up-code__staged' : ''}`}>
-          <h2>{update.available && update.target ? `UltimaPress ${update.target} is ready` : 'UltimaPress updates'}</h2>
+          <h2>{update.available && update.target ? `VWebPress ${update.target} is ready` : 'VWebPress updates'}</h2>
           <p className="up-build__sub">
-            Your site runs UltimaPress {update.current}.{' '}
+            Your site runs VWebPress {update.current}.{' '}
             {update.available
               ? update.custom
                 ? 'Your own features are kept: they are brought over to the new version, checked, and only go live if the site starts.'
@@ -532,11 +532,11 @@ export function SiteCodeClient() {
                   disabled={running}
                   onClick={() => open({ kind: 'revert', to: 'official' })}
                 >
-                  Official UltimaPress
+                  Official VWebPress
                 </button>
               </div>
               <p className="up-code__note">
-                New UltimaPress versions show at the top of this page, and Update in Docker Manager
+                New VWebPress versions show at the top of this page, and Update in Docker Manager
                 brings your version over automatically. Your features are kept either way.
               </p>
             </>
@@ -565,7 +565,7 @@ export function SiteCodeClient() {
             {ask.kind === 'revert' && (
               <p>
                 {ask.to === 'official'
-                  ? 'The site switches back to the official UltimaPress.'
+                  ? 'The site switches back to the official VWebPress.'
                   : 'The site switches back to the version before this one.'}
                 {ask.restoreData && ' Content added since that update will be lost.'}
               </p>
@@ -574,13 +574,13 @@ export function SiteCodeClient() {
             {ask.kind === 'auto' && (
               <p>
                 {ask.enabled
-                  ? 'Your site will install new UltimaPress versions on its own at night. Your content is backed up first, your features are kept, and it only switches over if the new version starts.'
+                  ? 'Your site will install new VWebPress versions on its own at night. Your content is backed up first, your features are kept, and it only switches over if the new version starts.'
                   : 'New versions will wait for you to click Update.'}
               </p>
             )}
             {ask.kind === 'upgrade' && (
               <p>
-                UltimaPress {ask.to} is brought in and your own features are kept. Your content is
+                VWebPress {ask.to} is brought in and your own features are kept. Your content is
                 backed up, then the site is rebuilt. It takes a few minutes.
               </p>
             )}

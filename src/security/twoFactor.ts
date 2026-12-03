@@ -78,7 +78,7 @@ export const twoFactorEndpoints: Endpoint[] = [
         req,
         context: { activityLog: false },
       })
-      const url = otpauthURL(secret, me.email || String(me.id), req.payload.config.admin?.meta?.titleSuffix?.replace(/^[-\s]+/, '') || 'UltimaPress')
+      const url = otpauthURL(secret, me.email || String(me.id), req.payload.config.admin?.meta?.titleSuffix?.replace(/^[-\s]+/, '') || 'VWebPress')
       const qr = await QRCode.toDataURL(url, { margin: 1, width: 220 })
       return Response.json({ qr, secret })
     },

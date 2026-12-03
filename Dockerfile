@@ -1,4 +1,4 @@
-# UltimaPress image. Built by GitHub Actions (ghcr.io/mrwebtv/ultimapress) or locally.
+# VWebPress image. Built by GitHub Actions (ghcr.io/ultimapress-sites/vwebpress) or locally.
 # The build never touches a database: pages render on first visit, then stay cached.
 # On start the container creates its secrets and applies database migrations.
 
@@ -29,7 +29,7 @@ ENV NODE_ENV=production \
     PORT=3000 \
     HOSTNAME=0.0.0.0
 # For Build > Site code: database backups before an update, packing/unpacking the code, and
-# git to combine a site's own features with a new UltimaPress (docker/upgrade.mjs).
+# git to combine a site's own features with a new VWebPress (docker/upgrade.mjs).
 RUN apk add --no-cache postgresql17-client zip unzip git
 COPY --from=builder /app ./
 RUN mkdir -p /app/media /app/data

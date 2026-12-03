@@ -26,7 +26,7 @@ export const TEMPLATE_OPTIONS = [
 ]
 
 /**
- * Site Settings: the UltimaPress equivalent of WordPress's General, Reading,
+ * Site Settings: the VWebPress equivalent of WordPress's General, Reading,
  * Discussion and Customizer screens, in one place.
  */
 export const SiteSettings: GlobalConfig = {
@@ -46,8 +46,8 @@ export const SiteSettings: GlobalConfig = {
         {
           label: 'General',
           fields: [
-            { name: 'siteTitle', type: 'text', defaultValue: 'My UltimaPress Site', required: true },
-            { name: 'tagline', type: 'text', defaultValue: 'Just another UltimaPress site' },
+            { name: 'siteTitle', type: 'text', defaultValue: 'My VWebPress Site', required: true },
+            { name: 'tagline', type: 'text', defaultValue: 'Just another VWebPress site' },
             {
               type: 'row',
               fields: [

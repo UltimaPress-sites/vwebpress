@@ -49,12 +49,12 @@ export default buildConfig({
     // Built-in avatar icon: no calls to Gravatar.
     avatar: 'default',
     meta: {
-      titleSuffix: '- UltimaPress',
-      description: 'The admin for your UltimaPress website.',
-      openGraph: { siteName: 'UltimaPress', description: 'The admin for your UltimaPress website.' },
+      titleSuffix: '- VWebPress',
+      description: 'The admin for your VWebPress website.',
+      openGraph: { siteName: 'VWebPress', description: 'The admin for your VWebPress website.' },
       icons: [
-        { rel: 'icon', url: '/favicon.ico' },
-        { rel: 'apple-touch-icon', url: '/apple-touch-icon.png' },
+        { rel: 'icon', url: '/brand/vwebpress-mark.svg' },
+        { rel: 'apple-touch-icon', url: '/brand/vwebpress-mark.svg' },
       ],
     },
     components: {
@@ -63,7 +63,7 @@ export default buildConfig({
         Icon: '@/components/admin/Icon',
       },
       beforeLogin: ['@/components/BeforeLogin'],
-      // The Spine: UltimaPress's menu (src/components/admin/Spine)
+      // The Spine: VWebPress's menu (src/components/admin/Spine)
       Nav: '@/components/admin/Spine#Spine',
       beforeDashboard: ['@/components/BeforeDashboard'],
       views: {

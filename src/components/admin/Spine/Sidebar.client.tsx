@@ -130,8 +130,8 @@ export function SidebarClient({ admin, panels, user }: { admin: string; panels: 
       <div className="up-sidebar__inner">
         <Link href={admin} prefetch={false} className="up-sidebar__brand">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/ultimapress-icon-192.png" alt="" width={28} height={28} />
-          <span>UltimaPress</span>
+          <img src="/brand/vwebpress-mark.svg" alt="" width={28} height={28} />
+          <span>VWebPress</span>
         </Link>
         <button
           type="button"

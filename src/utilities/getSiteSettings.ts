@@ -3,8 +3,8 @@ import type { Media, SiteSetting } from '@/payload-types'
 import { getCachedGlobal } from './getGlobals'
 
 export const defaultSiteSettings: Partial<SiteSetting> = {
-  siteTitle: 'My UltimaPress Site',
-  tagline: 'Just another UltimaPress site',
+  siteTitle: 'My VWebPress Site',
+  tagline: 'Just another VWebPress site',
   template: 'bright',
   primaryColor: '#7B2BFF',
   accentColor: '#F21CD9',

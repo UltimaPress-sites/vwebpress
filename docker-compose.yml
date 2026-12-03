@@ -1,6 +1,6 @@
-# UltimaPress, standalone compose file.
-# Works with Hostinger Docker Manager "Compose from URL" and the Deploy on Hostinger
-# button: nothing else from the repo is needed.
+# VWebPress, standalone compose file.
+# Standalone Docker Compose; for Coolify use the vwebpress-compose repository.
+# Nothing else from this repository is needed.
 #
 # Optional variables (set them in Docker Manager before deploying):
 #   DOMAIN             your domain, pointed at the VPS IP; enables trusted HTTPS
@@ -9,10 +9,10 @@
 #   SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_FROM_ADDRESS  to send real emails
 services:
   app:
-    image: ghcr.io/mrwebtv/ultimapress:latest
+    image: ghcr.io/vwebpress-sites/vwebpress:latest
     restart: unless-stopped
     environment:
-      DATABASE_URL: postgres://ultimapress:${POSTGRES_PASSWORD:-ultimapress-change-me}@db:5432/ultimapress
+      DATABASE_URL: postgres://vwebpress:${POSTGRES_PASSWORD:-vwebpress-change-me}@db:5432/vwebpress
       DOMAIN: ${DOMAIN:-}
       SITE_URL: ${SITE_URL:-}
       SMTP_HOST: ${SMTP_HOST:-}
@@ -20,7 +20,7 @@ services:
       SMTP_USER: ${SMTP_USER:-}
       SMTP_PASS: ${SMTP_PASS:-}
       SMTP_FROM_ADDRESS: ${SMTP_FROM_ADDRESS:-}
-      SMTP_FROM_NAME: ${SMTP_FROM_NAME:-UltimaPress}
+      SMTP_FROM_NAME: ${SMTP_FROM_NAME:-VWebPress}
     volumes:
       - media:/app/media
       - appdata:/app/data
@@ -38,13 +38,13 @@ services:
     image: postgres:17-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_USER: ultimapress
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ultimapress-change-me}
-      POSTGRES_DB: ultimapress
+      POSTGRES_USER: vwebpress
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-vwebpress-change-me}
+      POSTGRES_DB: vwebpress
     volumes:
       - db:/var/lib/postgresql/data
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U ultimapress -d ultimapress']
+      test: ['CMD-SHELL', 'pg_isready -U vwebpress -d vwebpress']
       interval: 5s
       timeout: 5s
       retries: 20
@@ -54,7 +54,7 @@ services:
     image: postgres:17-alpine
     restart: unless-stopped
     environment:
-      PGPASSWORD: ${POSTGRES_PASSWORD:-ultimapress-change-me}
+      PGPASSWORD: ${POSTGRES_PASSWORD:-vwebpress-change-me}
       TZ: ${TZ:-UTC}
     volumes:
       - backups:/backups
@@ -70,7 +70,7 @@ services:
           [ "$$next" -le "$$now" ] && next=$$((next + 86400))
           sleep $$((next - now))
           stamp=$$(date +%Y%m%d-%H%M)
-          if pg_dump -h db -U ultimapress -d ultimapress -Fc > /backups/db-$$stamp.dump.tmp; then
+          if pg_dump -h db -U vwebpress -d vwebpress -Fc > /backups/db-$$stamp.dump.tmp; then
             mv /backups/db-$$stamp.dump.tmp /backups/db-$$stamp.dump
             echo "Saved db-$$stamp.dump"
           else

@@ -27,12 +27,12 @@ export const PrivateSettings: GlobalConfig = {
         {
           label: 'Email',
           description:
-            'How the site sends email: password resets, form notifications, comment alerts. Use the SMTP details from your email provider (Hostinger Mail, Google Workspace, Brevo, Postmark…).',
+            'How the site sends email: password resets, form notifications, comment alerts. Use the SMTP details from your email provider (for example, your email provider or an SMTP relay).',
           fields: [
             {
               type: 'row',
               fields: [
-                { name: 'smtpHost', label: 'SMTP server', type: 'text', admin: { width: '50%', placeholder: 'smtp.hostinger.com' } },
+                { name: 'smtpHost', label: 'SMTP server', type: 'text', admin: { width: '50%', placeholder: 'smtp.example.com' } },
                 { name: 'smtpPort', label: 'Port', type: 'number', defaultValue: 465, admin: { width: '25%' } },
                 {
                   name: 'smtpSecurity',
@@ -145,7 +145,7 @@ export const PrivateSettings: GlobalConfig = {
                     },
                   ],
                 },
-                { name: 's3Prefix', label: 'Folder in the bucket', type: 'text', defaultValue: 'ultimapress-backups' },
+                { name: 's3Prefix', label: 'Folder in the bucket', type: 'text', defaultValue: 'vwebpress-backups' },
               ],
             },
           ],

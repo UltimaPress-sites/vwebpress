@@ -3,7 +3,7 @@ import path from 'path'
 
 import { siteCodeAvailable, supervisor } from '../siteCode/supervisor'
 
-/** The installed UltimaPress version, from package.json (read once). */
+/** The installed VWebPress version, from package.json (read once). */
 let installed: string | null = null
 export function upVersion(): string {
   if (installed === null) {
@@ -16,13 +16,13 @@ export function upVersion(): string {
   return installed
 }
 
-/** The newest UltimaPress release on GitHub (without the "v"), checked at most every six hours. */
+/** The newest VWebPress release on GitHub (without the "v"), checked at most every six hours. */
 let release: { at: number; version: string | null } | null = null
 export async function latestRelease(): Promise<string | null> {
   if (release && Date.now() - release.at < 6 * 3_600_000) return release.version
   let version: string | null = null
   try {
-    const r = await fetch('https://api.github.com/repos/mrwebtv/ultimapress/releases/latest', {
+    const r = await fetch('https://api.github.com/repos/UltimaPress-sites/vwebpress/releases/latest', {
       headers: { Accept: 'application/vnd.github+json' },
       signal: AbortSignal.timeout(5000),
     })
@@ -68,4 +68,4 @@ export { siteCodeAvailable }
 /** Where an update is installed: Site code on a Docker install, otherwise the releases page. */
 export const updateHref = () => (siteCodeAvailable() ? '/admin/site-code' : RELEASES_URL)
 
-export const RELEASES_URL = 'https://github.com/mrwebtv/ultimapress/releases'
+export const RELEASES_URL = 'https://github.com/UltimaPress-sites/vwebpress/releases'

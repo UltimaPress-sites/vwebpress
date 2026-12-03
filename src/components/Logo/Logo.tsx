@@ -29,7 +29,7 @@ export const Logo = (props: Props) => {
 
   return (
     <span className={clsx('up-heading text-xl font-bold tracking-tight', className)}>
-      {siteTitle || 'UltimaPress'}
+      {siteTitle || 'VWebPress'}
     </span>
   )
 }

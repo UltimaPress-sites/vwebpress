@@ -48,7 +48,7 @@ export const siteExportEndpoint: Endpoint = {
       (await p.find({ collection, limit: 0, pagination: false, depth: 0, draft: true, req, overrideAccess: true })).docs
     const data = {
       exportedAt: new Date().toISOString(),
-      generator: 'UltimaPress',
+      generator: 'VWebPress',
       pages: await all('pages'),
       posts: await all('posts'),
       categories: await all('categories'),
@@ -64,7 +64,7 @@ export const siteExportEndpoint: Endpoint = {
     return new Response(JSON.stringify(data, null, 2), {
       headers: {
         'Content-Type': 'application/json',
-        'Content-Disposition': `attachment; filename="ultimapress-export-${date}.json"`,
+        'Content-Disposition': `attachment; filename="vwebpress-export-${date}.json"`,
       },
     })
   },

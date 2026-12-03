@@ -145,7 +145,7 @@ function Results({ r }: { r: SecurityResult }) {
                 </summary>
                 <p style={{ margin: '8px 0 0' }}>
                   Deep check looks at the code added or changed for your site, such as the features
-                  Claude built for you. The rest of your site is the standard UltimaPress code.
+                  Claude built for you. The rest of your site is the standard VWebPress code.
                 </p>
               </details>
             )
@@ -188,7 +188,7 @@ function Results({ r }: { r: SecurityResult }) {
           </p>
           <CopyForClaude
             text={[
-              'The UltimaPress security check skips these places in my site’s code because they are marked "// up-security: <reason>". Please review each one as an attacker would: is the reason really true? If not, fix the code properly and remove the marker.',
+              'The VWebPress security check skips these places in my site’s code because they are marked "// up-security: <reason>". Please review each one as an attacker would: is the reason really true? If not, fix the code properly and remove the marker.',
               '',
               ...r.markedSafe.map((f, i) => `${i + 1}. ${f.file}:${f.line}\n   ${f.code}\n   Check skipped: ${f.title}\n   Reason given: ${f.reason}`),
             ].join('\n')}
@@ -252,7 +252,7 @@ function DeepCheck({
       <p style={{ margin: '0 0 10px', lineHeight: 1.6 }}>
         Adds a second, more thorough scanner (Opengrep, with about 170 security rules for JavaScript and TypeScript)
         to every check. It follows how data moves through the code, so it catches problems the built-in check cannot,
-        such as visitor input reaching file paths. It only reports code that differs from the official UltimaPress,
+        such as visitor input reaching file paths. It only reports code that differs from the official VWebPress,
         so you see what was added for your site.
       </p>
       <p style={{ margin: '0 0 14px', lineHeight: 1.6, color: muted }}>
@@ -466,7 +466,7 @@ function SiteScan({ initial }: { initial?: AddonState[] }) {
       {addon?.enabled && result && (result.accepted || []).length > 0 && (
         <details style={{ marginTop: 12 }}>
           <summary style={{ cursor: 'pointer', color: muted }}>
-            Checked, not a problem on UltimaPress ({(result.accepted || []).length})
+            Checked, not a problem on VWebPress ({(result.accepted || []).length})
           </summary>
           <ul style={{ margin: '10px 0 0', paddingLeft: 18, lineHeight: 1.6 }}>
             {/* One line per reason, listing the findings it covers. */}

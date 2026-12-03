@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * UltimaPress supervisor.
+ * VWebPress supervisor.
  *
  * Runs the website and lets the owner replace its code from the admin
  * (Site code page): a new version is unpacked, built and started on a spare
@@ -40,7 +40,7 @@ const LOGS = path.join(SC, 'logs')
 const STATE_FILE = path.join(SC, 'state.json')
 const STATUS_FILE = path.join(SC, 'status.json')
 const SECURITY_FILE = path.join(SC, 'security.json') // last check of the live version
-const OFFICIAL = path.join(SC, 'official') // copies of official UltimaPress versions, for updates
+const OFFICIAL = path.join(SC, 'official') // copies of official VWebPress versions, for updates
 const UPGRADES = path.join(SC, 'upgrades') // updates that need Claude, as zips to download
 
 const PORT = Number(process.env.PORT || 3000)
@@ -193,7 +193,7 @@ const STEPS = {
     ['switch', 'Switching over'],
   ],
   upgrade: [
-    ['prepare', 'Getting the new UltimaPress'],
+    ['prepare', 'Getting the new VWebPress'],
     ['merge', 'Bringing your features over'],
     ['security', 'Checking security'],
     ['backup', 'Backing up your content'],
@@ -300,7 +300,7 @@ const unpack = async (file, dest) => {
   const deps = { ...(pkg?.dependencies || {}) }
   if (!pkg || !deps.next || !deps.payload || !fs.existsSync(path.join(root, 'src', 'payload.config.ts'))) {
     fs.rmSync(tmp, { recursive: true, force: true })
-    throw new Error('This does not look like an UltimaPress site: package.json or src/payload.config.ts is missing.')
+    throw new Error('This does not look like an VWebPress site: package.json or src/payload.config.ts is missing.')
   }
   for (const p of STRIP) fs.rmSync(path.join(root, p), { recursive: true, force: true })
   for (const f of fs.readdirSync(root)) if (/^\.env(\..+)?$/.test(f) && f !== '.env.example') fs.rmSync(path.join(root, f))
@@ -525,7 +525,7 @@ const securityGate = async (id, dir) => {
 
 let checking = null
 /** Checks the live version's code and packages; saved for Settings > Security. */
-// Which UltimaPress image made a saved result: results from an older image are checked again.
+// Which VWebPress image made a saved result: results from an older image are checked again.
 const IMAGE_VERSION = `${readJSON(path.join(APP_DIR, 'package.json'), {}).version || ''}:${crypto
   .createHash('sha256')
   .update(fs.readFileSync(fileURLToPath(new URL('./security-check.mjs', import.meta.url))))
@@ -554,7 +554,7 @@ const checkLive = () => {
 
 /**
  * Puts a new version live: `prepare(dir)` writes its code into the version's folder
- * (an upload unpacked, or an UltimaPress update merged), then the usual steps follow.
+ * (an upload unpacked, or an VWebPress update merged), then the usual steps follow.
  */
 const goLive = async ({ id, by, note, prepare, cleanup = () => {} }) => {
   const from = state.active || null
@@ -635,11 +635,11 @@ const deploy = ({ id, file, by, note }) =>
     cleanup: () => fs.rmSync(file, { force: true }),
   })
 
-// ---------------------------------------------------------------- UltimaPress updates
+// ---------------------------------------------------------------- VWebPress updates
 
 const sources = createSources({ appDir: APP_DIR, cacheDir: OFFICIAL, download, log })
 
-/** What the site runs now and the newest UltimaPress it can move to. */
+/** What the site runs now and the newest VWebPress it can move to. */
 const upgradeInfo = async () => {
   const custom = Boolean(state.active)
   const current = versionOf(releaseDir(state.active || null))
@@ -665,7 +665,7 @@ const regenerateTypes = (dir) =>
   run(process.execPath, ['node_modules/payload/bin.js', 'generate:types'], {
     cwd: dir,
     env: { ...process.env, NODE_OPTIONS: '--no-deprecation', PAYLOAD_SECRET: process.env.PAYLOAD_SECRET || 'build-only-secret' },
-  }).catch(() => appendLog('\n(the types could not be generated again: the new UltimaPress ones are used)\n'))
+  }).catch(() => appendLog('\n(the types could not be generated again: the new VWebPress ones are used)\n'))
 
 /** Zips a folder for download. */
 const zipFolder = (dir, file) => run('zip', ['-r', '-q', file, '.'], { cwd: dir })
@@ -674,7 +674,7 @@ const upgrade = async ({ id, by, to }) => {
   const info = await upgradeInfo()
   // `to`: the version on this server, after Update in Docker Manager (see autoUpgrade).
   const newVersion = to && isNewer(to, info.current) ? to : info.target
-  if (!newVersion) throw new Error('This site already runs the newest UltimaPress.')
+  if (!newVersion) throw new Error('This site already runs the newest VWebPress.')
   const from = state.active || null
   const ours = releaseDir(from)
   const baseVersion = info.current
@@ -682,11 +682,11 @@ const upgrade = async ({ id, by, to }) => {
   return goLive({
     id,
     by,
-    note: `UltimaPress ${baseVersion} to ${newVersion}`,
+    note: `VWebPress ${baseVersion} to ${newVersion}`,
     prepare: async (dir) => {
       setStep('prepare')
       const theirs = await sources.get(newVersion)
-      appendLog(`\nUltimaPress ${newVersion}: ${theirs === APP_DIR ? 'from this server' : 'ready'}.\n`)
+      appendLog(`\nVWebPress ${newVersion}: ${theirs === APP_DIR ? 'from this server' : 'ready'}.\n`)
       setStep('merge')
       if (!from) {
         // Official version: nothing of the site's own to bring over.
@@ -695,7 +695,7 @@ const upgrade = async ({ id, by, to }) => {
       }
       const base = await sources.get(baseVersion)
       const result = mergeSites({ base, ours, theirs, out: dir, baseVersion, newVersion })
-      appendLog(`\nMerged UltimaPress ${baseVersion} to ${newVersion}: ${result.conflicts.length} file(s) need Claude.\n`)
+      appendLog(`\nMerged VWebPress ${baseVersion} to ${newVersion}: ${result.conflicts.length} file(s) need Claude.\n`)
       for (const n of result.notes) appendLog(`  ${n}\n`)
       for (const c of result.conflicts) appendLog(`  ${c.file}: ${c.why}\n`)
       job.upgrade.notes = result.notes
@@ -708,7 +708,7 @@ const upgrade = async ({ id, by, to }) => {
         job.upgrade.forClaude = conflictsForClaude({ conflicts: result.conflicts, baseVersion, newVersion })
         const n = result.conflicts.length
         const e = new Error(
-          `UltimaPress ${newVersion} and your own features both changed ${n} file${n === 1 ? '' : 's'}, so nothing was changed on your site. ` +
+          `VWebPress ${newVersion} and your own features both changed ${n} file${n === 1 ? '' : 's'}, so nothing was changed on your site. ` +
             'Download the updated code and give it to Claude with the text below. Then put it live as usual.',
         )
         e.code = 'conflicts'
@@ -896,7 +896,7 @@ if (state.active && !isBuilt(releaseDir(state.active))) {
 for (const f of fs.readdirSync(RELEASES)) if (f.endsWith('.unpack')) fs.rmSync(path.join(RELEASES, f), { recursive: true, force: true })
 
 startMain(state.active || null)
-// A copy of this image's UltimaPress, so sites with their own version can be updated later.
+// A copy of this image's VWebPress, so sites with their own version can be updated later.
 try {
   sources.keepImage()
 } catch (e) {
@@ -904,10 +904,10 @@ try {
 }
 
 /**
- * After Update in Docker Manager, a site running its own version is still on the UltimaPress it
+ * After Update in Docker Manager, a site running its own version is still on the VWebPress it
  * was built on. Bring it over to this server's version once, automatically: the owner asked for
  * the update, and it goes through the usual checks (nothing changes if anything fails). This also
- * gives versions made before 1.1.4, whose admin has no Update button, the new UltimaPress.
+ * gives versions made before 1.1.4, whose admin has no Update button, the new VWebPress.
  */
 const autoUpgrade = () => {
   const image = versionOf(APP_DIR)
@@ -919,7 +919,7 @@ const autoUpgrade = () => {
   state.autoUpgraded = { [key]: new Date().toISOString() } // once per version and server update
   saveState()
   const id = new Date().toISOString().replace(/[-:]/g, '').replace('T', '-').slice(0, 15)
-  log(`your version is built on UltimaPress ${base}: bringing it over to ${image}`)
+  log(`your version is built on VWebPress ${base}: bringing it over to ${image}`)
   try {
     startJob('upgrade', { id, by: 'Automatic, after the server update', to: image, auto: true })
   } catch (e) {
@@ -929,7 +929,7 @@ const autoUpgrade = () => {
 setTimeout(autoUpgrade, Number(process.env.UP_AUTO_UPGRADE_DELAY || 120) * 1000).unref()
 
 /**
- * Automatic updates (Site code > Keep UltimaPress up to date, off by default): checked every
+ * Automatic updates (Site code > Keep VWebPress up to date, off by default): checked every
  * hour, run at night (1 to 5 am, server time) when a new version is out. Same steps as the
  * Update button. A version that failed is not tried again on its own.
  */
@@ -941,7 +941,7 @@ const nightlyUpdate = async () => {
   if (!info?.available || !info.target) return
   if (state.lastAuto && !state.lastAuto.ok && state.lastAuto.to === info.target) return
   const id = new Date().toISOString().replace(/[-:]/g, '').replace('T', '-').slice(0, 15)
-  log(`automatic update to UltimaPress ${info.target}`)
+  log(`automatic update to VWebPress ${info.target}`)
   try {
     startJob('upgrade', { id, by: 'Automatic update', to: info.target, auto: true })
   } catch (e) {

@@ -92,7 +92,7 @@ export const backupEndpoints: Endpoint[] = [
         return new Response(Readable.toWeb(tar) as unknown as ReadableStream, {
           headers: {
             'Content-Type': 'application/x-tar',
-            'Content-Disposition': `attachment; filename="ultimapress-site-${id}.tar"`,
+            'Content-Disposition': `attachment; filename="vwebpress-site-${id}.tar"`,
           },
         })
       }
@@ -104,7 +104,7 @@ export const backupEndpoints: Endpoint[] = [
         headers: {
           'Content-Type': file === 'db.dump' ? 'application/octet-stream' : 'application/gzip',
           'Content-Length': String(fs.statSync(f).size),
-          'Content-Disposition': `attachment; filename="ultimapress-${id}-${file}"`,
+          'Content-Disposition': `attachment; filename="vwebpress-${id}-${file}"`,
         },
       })
     },

@@ -1,12 +1,12 @@
 /**
- * Update UltimaPress on a site that runs its own version (Build > Site code > Update UltimaPress).
+ * Update VWebPress on a site that runs its own version (Build > Site code > Update VWebPress).
  *
- * A site with its own features is built on one UltimaPress version (the "base"). To move it to
+ * A site with its own features is built on one VWebPress version (the "base"). To move it to
  * a newer one, three copies of the code are compared, file by file, the way developers merge:
- *   base    the official UltimaPress the site was built on
+ *   base    the official VWebPress the site was built on
  *   ours    the site's own code (base plus its features)
- *   theirs  the new official UltimaPress
- * What only UltimaPress changed is taken from theirs, what only the site changed is kept, and
+ *   theirs  the new official VWebPress
+ * What only VWebPress changed is taken from theirs, what only the site changed is kept, and
  * where both changed the same file the changes are combined line by line (git merge-file).
  * Lines changed on both sides are left marked for Claude, and nothing goes live.
  *
@@ -18,14 +18,14 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
-export const SOURCE_REPO = process.env.UP_SOURCE_REPO || 'mrwebtv/ultimapress'
+export const SOURCE_REPO = process.env.VWEBPRESS_SOURCE_REPO || 'UltimaPress-sites/vwebpress'
 /** Versions released before tags existed: their commit on main. */
 const COMMITS = { '1.1.3': '49c3eb3ac4e3c0215a888dadc5145dea6048def4' }
 
 /** Folders and files that are never part of a site's source (same list as the code download). */
 const SKIP_DIRS = new Set(['node_modules', '.next', '.git', 'data', 'media', 'backups', 'test-results', 'playwright-report'])
 const SKIP_PATHS = new Set(['public/media'])
-const SKIP_FILE = /^(\.env(\..+)?|\.ultimapress-deploy\.json|tsconfig\.tsbuildinfo|.*\.(zip|tgz))$/
+const SKIP_FILE = /^(\.env(\..+)?|\.(?:ultimapress|vwebpress)-deploy\.json|tsconfig\.tsbuildinfo|.*\.(zip|tgz))$/
 
 const LOCKFILE = 'pnpm-lock.yaml'
 const PACKAGE = 'package.json'
@@ -101,7 +101,7 @@ export const copySource = (from, to) => {
 
 const sameJSON = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 
-/** package.json: the new UltimaPress's, plus the packages and scripts the site added or changed. */
+/** package.json: the new VWebPress's, plus the packages and scripts the site added or changed. */
 export const mergePackageJson = (b, o, t, notes) => {
   const base = JSON.parse(b || '{}')
   const ours = JSON.parse(o || '{}')
@@ -120,8 +120,8 @@ export const mergePackageJson = (b, o, t, notes) => {
       for (const k of new Set([...Object.keys(bs), ...Object.keys(ov)])) {
         if (sameJSON(ov[k], bs[k]) || sameJSON(ov[k], tv[k])) continue
         if (!sameJSON(tv[k], bs[k])) {
-          // Both changed it: the new UltimaPress needs its own version.
-          notes.push(`package.json: kept UltimaPress's ${key}.${k} (${tv[k] ?? 'removed'}); your site had ${ov[k] ?? 'removed'}.`)
+          // Both changed it: the new VWebPress needs its own version.
+          notes.push(`package.json: kept VWebPress's ${key}.${k} (${tv[k] ?? 'removed'}); your site had ${ov[k] ?? 'removed'}.`)
           continue
         }
         if (ov[k] === undefined) delete section[k]
@@ -177,7 +177,7 @@ const mergeText = (b, o, t, { labels }) => {
  * Returns { conflicts: [{ file, why }], notes: [], typesMerged, lockChanged }.
  */
 export const mergeSites = ({ base, ours, theirs, out, baseVersion, newVersion }) => {
-  const labels = ['your site', `UltimaPress ${baseVersion}`, `UltimaPress ${newVersion}`]
+  const labels = ['your site', `VWebPress ${baseVersion}`, `VWebPress ${newVersion}`]
   const conflicts = []
   const notes = []
   let typesMerged = false
@@ -192,7 +192,7 @@ export const mergeSites = ({ base, ours, theirs, out, baseVersion, newVersion })
     const keep = (buf) => buf !== null && write(out, rel, buf)
 
     if (same(o, t)) keep(o)
-    else if (same(o, b)) keep(t) // only UltimaPress changed it (or removed it)
+    else if (same(o, b)) keep(t) // only VWebPress changed it (or removed it)
     else if (same(t, b)) keep(o) // only the site changed it (or added or removed it)
     else if (rel === PACKAGE) write(out, rel, mergePackageJson(b?.toString(), o?.toString(), t?.toString(), notes))
     else if (rel === LOCKFILE) keep(t) // rebuilt from package.json when the packages are installed
@@ -201,7 +201,7 @@ export const mergeSites = ({ base, ours, theirs, out, baseVersion, newVersion })
     else if (o === null || t === null) {
       // One side removed a file the other side changed: keep the changed one and ask.
       keep(o ?? t)
-      conflicts.push({ file: rel, why: o === null ? 'Your site removed this file, but UltimaPress changed it.' : 'UltimaPress removed this file, but your site changed it.' })
+      conflicts.push({ file: rel, why: o === null ? 'Your site removed this file, but VWebPress changed it.' : 'VWebPress removed this file, but your site changed it.' })
     } else if (isBinary(o) || isBinary(t) || (b && isBinary(b))) {
       keep(o)
       conflicts.push({ file: rel, why: 'Both changed this file, and it is not text. Your version was kept.' })
@@ -225,17 +225,17 @@ export const mergeSites = ({ base, ours, theirs, out, baseVersion, newVersion })
 /** The text to paste into Claude Code when some changes could not be combined. */
 export const conflictsForClaude = ({ conflicts, baseVersion, newVersion }) =>
   [
-    `I'm updating my UltimaPress site from ${baseVersion} to ${newVersion}. The update combined my site's own changes with the new UltimaPress, but these files were changed on both sides and need you:`,
+    `I'm updating my VWebPress site from ${baseVersion} to ${newVersion}. The update combined my site's own changes with the new VWebPress, but these files were changed on both sides and need you:`,
     '',
     ...conflicts.map((c) => `- ${c.file}: ${c.why}`),
     '',
-    'Read CLAUDE.md first. In each file, the parts between <<<<<<< your site and >>>>>>> are the two versions. Combine them so my features keep working with the new UltimaPress, and remove every marker. Then run `npx tsc --noEmit` and `node docker/security-check.mjs`, fix anything they report, and put it live (or zip the folder for Site code).',
+    'Read CLAUDE.md first. In each file, the parts between <<<<<<< your site and >>>>>>> are the two versions. Combine them so my features keep working with the new VWebPress, and remove every marker. Then run `npx tsc --noEmit` and `node docker/security-check.mjs`, fix anything they report, and put it live (or zip the folder for Site code).',
   ].join('\n')
 
 // ---------------------------------------------------------------- official sources
 
 /**
- * The official UltimaPress source for `version`, as a folder:
+ * The official VWebPress source for `version`, as a folder:
  * this image's own code, a copy kept on the data volume, or a download of the version's tag.
  */
 export const createSources = ({ appDir, cacheDir, download, log = () => {} }) => {
@@ -257,7 +257,7 @@ export const createSources = ({ appDir, cacheDir, download, log = () => {} }) =>
       .sort((a, b) => (isNewer(a, b) ? -1 : 1))
       .slice(5)
     for (const o of old) fs.rmSync(cached(o), { recursive: true, force: true })
-    log(`kept a copy of UltimaPress ${v}`)
+    log(`kept a copy of VWebPress ${v}`)
   }
 
   const untar = (file, dest) =>
@@ -268,7 +268,7 @@ export const createSources = ({ appDir, cacheDir, download, log = () => {} }) =>
     })
 
   const get = async (version) => {
-    if (!validVersion(version)) throw new Error(`"${version}" is not an UltimaPress version.`)
+    if (!validVersion(version)) throw new Error(`"${version}" is not an VWebPress version.`)
     if (versionOf(appDir) === version) return appDir
     if (fs.existsSync(path.join(cached(version), PACKAGE))) return cached(version)
     const tmp = `${cached(version)}.download`
@@ -279,13 +279,13 @@ export const createSources = ({ appDir, cacheDir, download, log = () => {} }) =>
       const ref = COMMITS[version] || `refs/tags/v${version}`
       await download(`https://github.com/${SOURCE_REPO}/archive/${ref}.tar.gz`, file).catch(() => {
         throw new Error(
-          `UltimaPress ${version} could not be downloaded from GitHub (${SOURCE_REPO}). Check that the server can reach github.com.`,
+          `VWebPress ${version} could not be downloaded from GitHub (${SOURCE_REPO}). Check that the server can reach github.com.`,
         )
       })
       await untar(file, tmp)
       fs.rmSync(file)
       const inner = fs.readdirSync(tmp).map((d) => path.join(tmp, d)).find((d) => fs.existsSync(path.join(d, PACKAGE)))
-      if (!inner || versionOf(inner) !== version) throw new Error(`The download of UltimaPress ${version} was not that version.`)
+      if (!inner || versionOf(inner) !== version) throw new Error(`The download of VWebPress ${version} was not that version.`)
       fs.renameSync(inner, cached(version))
       return cached(version)
     } finally {

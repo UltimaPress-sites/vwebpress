@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react'
 
-const STARTER = 'Read CLAUDE.md first. Then add to my UltimaPress site: '
+const STARTER = 'Read CLAUDE.md first. Then add to my VWebPress site: '
 
 const ideas = [
   { title: 'Events', prompt: 'an events section with dates, a venue and a booking button' },

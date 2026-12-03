@@ -1,5 +1,5 @@
 /**
- * The visitor side of the builder's widgets. It is part of UltimaPress itself (page
+ * The visitor side of the builder's widgets. It is part of VWebPress itself (page
  * content can never add scripts), loads only on pages that use a widget, and every
  * widget still shows something sensible without it.
  */

@@ -24,7 +24,7 @@ export type BackupInfo = {
   mediaBytes: number
   offsite?: 'sent' | 'failed' | 'off'
   offsiteError?: string
-  /** The UltimaPress version that made it. */
+  /** The VWebPress version that made it. */
   version?: string
   /** Set when the backup came from an uploaded file. */
   uploaded?: boolean
@@ -186,7 +186,7 @@ export async function createBackup(
         bucket: settings.s3Bucket,
         accessKey: settings.s3AccessKey,
         secretKey: settings.s3SecretKey,
-        prefix: settings.s3Prefix || 'ultimapress-backups',
+        prefix: settings.s3Prefix || 'vwebpress-backups',
       }
       try {
         await putObject(target, `${id}/db.dump`, path.join(dir, 'db.dump'))
@@ -229,7 +229,7 @@ export async function restoreBackup(payload: Payload, id: string, withMedia: boo
   const info = readInfo(id)
   const current = upVersion()
   if (info?.version && current && isNewer(info.version, current)) {
-    throw new Error(`This backup is from UltimaPress ${info.version}. Update this site to ${info.version} or newer first.`)
+    throw new Error(`This backup is from VWebPress ${info.version}. Update this site to ${info.version} or newer first.`)
   }
   const me = keepUserId
     ? ((await payload.db.findOne({ collection: 'users', where: { id: { equals: keepUserId } } })) as Account | null)
@@ -321,7 +321,7 @@ async function safeArchive(file: string, gzip: boolean, only?: Set<string>) {
  * ready to restore. Nothing on the site changes until it is restored.
  */
 export async function importPackage(file: string): Promise<BackupInfo> {
-  const bad = () => new Error('This is not an UltimaPress site file. Use a file from Backups > Download as one file.')
+  const bad = () => new Error('This is not an VWebPress site file. Use a file from Backups > Download as one file.')
   fs.mkdirSync(backupDir(), { recursive: true })
   const tmp = path.join(backupDir(), `.upload-${crypto.randomUUID()}`)
   try {
@@ -348,7 +348,7 @@ export async function importPackage(file: string): Promise<BackupInfo> {
     const version = typeof from.version === 'string' && /^\d+\.\d+(\.\d+)?$/.test(from.version) ? from.version : undefined
     const current = upVersion()
     if (version && current && isNewer(version, current)) {
-      throw new Error(`This file is from UltimaPress ${version}. Update this site to ${version} or newer first, then upload it again.`)
+      throw new Error(`This file is from VWebPress ${version}. Update this site to ${version} or newer first, then upload it again.`)
     }
     const media = path.join(tmp, 'media.tar.gz')
     if (fs.existsSync(media) && !(await safeArchive(media, true).catch(() => false))) {

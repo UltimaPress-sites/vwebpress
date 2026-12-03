@@ -47,7 +47,7 @@ export const home: (args: HomeArgs) => RequiredDataFromCollectionSlug<'pages'> =
                   format: 0,
                   mode: 'normal',
                   style: '',
-                  text: 'Your new UltimaPress site',
+                  text: 'Your new VWebPress site',
                   version: 1,
                 },
               ],
@@ -666,7 +666,7 @@ export const home: (args: HomeArgs) => RequiredDataFromCollectionSlug<'pages'> =
       },
     ],
     meta: {
-      description: 'A website built with UltimaPress.',
+      description: 'A website built with VWebPress.',
       image: heroImage.id,
       title: 'Home',
     },

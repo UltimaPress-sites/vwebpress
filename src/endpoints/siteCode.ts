@@ -28,7 +28,7 @@ const MAX_UPLOAD = 150 * 1024 * 1024
 
 const json = (body: unknown, status = 200) => Response.json(body, { status })
 const unavailable = () =>
-  json({ error: 'Site code updates work on a site installed with Docker (the Hostinger button or install.sh).' }, 400)
+  json({ error: 'Site code updates work on a site installed with Docker (Coolify or install.sh).' }, 400)
 
 const admin = (req: PayloadRequest) => (hasRole(req.user, 'admin') ? req.user : null)
 const who = (req: PayloadRequest) => (req.user as { email?: string } | null)?.email || 'admin'
@@ -100,7 +100,7 @@ const download: Endpoint = {
       'playwright-report/*',
       '.env',
       '.env.*',
-      '.ultimapress-deploy.json',
+      '.vwebpress-deploy.json',
       '*.zip',
       '*.tgz',
       'tsconfig.tsbuildinfo',
@@ -118,7 +118,7 @@ const download: Endpoint = {
     return new Response(Readable.toWeb(zip.stdout) as ReadableStream, {
       headers: {
         'content-type': 'application/zip',
-        'content-disposition': `attachment; filename="my-ultimapress-site-${day}.zip"`,
+        'content-disposition': `attachment; filename="my-vwebpress-site-${day}.zip"`,
         'cache-control': 'no-store',
       },
     })
@@ -227,7 +227,7 @@ const key: Endpoint = {
   },
 }
 
-/** GET /api/site-code/upgrade: the UltimaPress version this site runs and the newest it can move to. */
+/** GET /api/site-code/upgrade: the VWebPress version this site runs and the newest it can move to. */
 const upgradeInfo: Endpoint = {
   path: '/site-code/upgrade',
   method: 'get',
@@ -239,7 +239,7 @@ const upgradeInfo: Endpoint = {
   },
 }
 
-/** POST /api/site-code/upgrade { password }: updates UltimaPress and keeps the site's own features. */
+/** POST /api/site-code/upgrade { password }: updates VWebPress and keeps the site's own features. */
 const upgrade: Endpoint = {
   path: '/site-code/upgrade',
   method: 'post',
@@ -253,7 +253,7 @@ const upgrade: Endpoint = {
   },
 }
 
-/** POST /api/site-code/auto-update { password, enabled }: automatic UltimaPress updates at night. */
+/** POST /api/site-code/auto-update { password, enabled }: automatic VWebPress updates at night. */
 const autoUpdate: Endpoint = {
   path: '/site-code/auto-update',
   method: 'post',
@@ -282,7 +282,7 @@ const upgradeDownload: Endpoint = {
     return new Response(Readable.toWeb(fs.createReadStream(file)) as ReadableStream, {
       headers: {
         'content-type': 'application/zip',
-        'content-disposition': `attachment; filename="my-ultimapress-site-update-${id.slice(0, 8)}.zip"`,
+        'content-disposition': `attachment; filename="my-vwebpress-site-update-${id.slice(0, 8)}.zip"`,
         'cache-control': 'no-store',
       },
     })

@@ -64,7 +64,7 @@ export const plugins: Plugin[] = [
     mcp: {
       tools: ultimaPressTools,
       serverOptions: {
-        serverInfo: { name: 'UltimaPress', version: '1.0.0' },
+        serverInfo: { name: 'VWebPress', version: '1.0.0' },
         instructions: ultimaPressInstructions,
       },
     },

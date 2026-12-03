@@ -1,6 +1,6 @@
-# UltimaPress: notes for Claude
+# VWebPress: notes for Claude
 
-UltimaPress is a WordPress alternative built on Payload CMS 3 and Next.js. The site owner
+VWebPress is a WordPress alternative built on Payload CMS 3 and Next.js. The site owner
 asks you to add features in plain English. Build them directly into this codebase, the way
 WordPress users would install a plugin, but cleaner: no plugin layer, one codebase.
 
@@ -127,7 +127,7 @@ asks for it by name.
    A version that does not build, or has a critical security problem, is refused by the site.
 2. Zip the folder for upload: files at the root of the zip (the same layout as the zip
    downloaded from Site code), without `node_modules`, `.next`, build caches, `.git`, `.env`
-   files or `.ultimapress-deploy.json`. Name it after the change, for example
+   files or `.vwebpress-deploy.json`. Name it after the change, for example
    `my-site-bookings.zip`, and put it next to the folder.
 3. Tell the owner to upload the zip in **Build > Site code** and confirm with their password.
    Nothing is live until they do. The site backs up their content, builds the new version
@@ -142,7 +142,7 @@ give you the line it shows, then run that line. They still confirm in Site code.
 
 If the Site code page shows that an update did not go live, ask the owner for the text under
 "What happened", fix the cause and make a new zip. Never ask for, store or send the owner's
-admin password, and never commit `.ultimapress-deploy.json`.
+admin password, and never commit `.vwebpress-deploy.json`.
 
 ## Recipes
 

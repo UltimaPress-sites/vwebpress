@@ -10,7 +10,7 @@ DEST="backups/${STAMP}"
 mkdir -p "$DEST"
 
 echo "Saving database..."
-docker compose exec -T db pg_dump -U ultimapress -d ultimapress -Fc > "$DEST/database.dump"
+docker compose exec -T db pg_dump -U vwebpress -d vwebpress -Fc > "$DEST/database.dump"
 
 echo "Saving media..."
 docker compose exec -T app tar -czf - -C /app/media . > "$DEST/media.tar.gz"

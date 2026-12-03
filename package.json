@@ -1,7 +1,7 @@
 {
-  "name": "ultimapress",
-  "version": "1.1.4",
-  "description": "UltimaPress: the WordPress alternative you can ask Claude to build anything on. Built on Payload CMS.",
+  "name": "vwebpress",
+  "version": "0.1.0",
+  "description": "VWebPress: a self-hosted site builder built on Payload CMS.",
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "scripts": {
@@ -104,6 +104,6 @@
       "dompurify": "3.4.17"
     }
   },
-  "homepage": "https://ultimapress.com",
+  "homepage": "https://github.com/UltimaPress-sites/vwebpress",
   "packageManager": "pnpm@10.28.0"
 }

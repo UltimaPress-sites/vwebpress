@@ -1,8 +1,8 @@
 import React from 'react'
 
-import { UltimaPressMark } from './Logo'
+import { VWebPressMark } from './Logo'
 
 /** Admin header icon. */
-export default function UltimaPressIcon() {
-  return <UltimaPressMark size={26} />
+export default function VWebPressIcon() {
+  return <VWebPressMark size={26} />
 }

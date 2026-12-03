@@ -29,7 +29,7 @@ const timeAgo = (iso?: string | null) => {
   return 'just now'
 }
 
-/** UltimaPress dashboard: an overview in the spirit of Hostinger hPanel. */
+/** VWebPress dashboard: an overview of the site. */
 const BeforeDashboard = async ({ payload, user }: ServerProps) => {
   const u = (user || {}) as { role?: string; name?: string; email?: string }
   const isAdmin = u.role === 'admin'
@@ -101,7 +101,7 @@ const BeforeDashboard = async ({ payload, user }: ServerProps) => {
 
   const steps = [
     {
-      done: Boolean(settings.siteTitle && settings.siteTitle !== 'My UltimaPress Site'),
+      done: Boolean(settings.siteTitle && settings.siteTitle !== 'My VWebPress Site'),
       label: 'Name your site',
       hint: 'Title, tagline and logo',
       href: '/admin/globals/site-settings',
@@ -205,8 +205,8 @@ const BeforeDashboard = async ({ payload, user }: ServerProps) => {
                 <i /> {live ? 'Live' : 'Maintenance mode'}
               </span>
               {version && (
-                <a className={`${b}__badge is-version`} href={RELEASES_URL} target="_blank" rel="noreferrer" title="The UltimaPress version installed on this site">
-                  UltimaPress {version}
+                <a className={`${b}__badge is-version`} href={RELEASES_URL} target="_blank" rel="noreferrer" title="The VWebPress version installed on this site">
+                  VWebPress {version}
                 </a>
               )}
               {update && <UpdateButton target={update} docker={siteCodeAvailable()} href={RELEASES_URL} />}
@@ -307,7 +307,7 @@ const BeforeDashboard = async ({ payload, user }: ServerProps) => {
         <div className={`${b}__col`}>
           <BuildWithClaude
             connections={connections.totalDocs}
-            repoUrl="https://github.com/mrwebtv/ultimapress"
+            repoUrl="https://github.com/UltimaPress-sites/vwebpress"
           />
         </div>
       </div>

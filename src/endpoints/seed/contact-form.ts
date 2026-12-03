@@ -35,7 +35,7 @@ export const contactForm: RequiredDataFromCollectionSlug<'forms'> = {
   createdAt: '2023-01-12T21:47:41.374Z',
   emails: [
     {
-      emailFrom: '"UltimaPress" \u003Cno-reply@example.com\u003E',
+      emailFrom: '"VWebPress" \u003Cno-reply@example.com\u003E',
       emailTo: '{{email}}',
       message: {
         root: {

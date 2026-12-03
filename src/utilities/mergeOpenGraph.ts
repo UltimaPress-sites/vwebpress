@@ -3,14 +3,14 @@ import { getServerSideURL } from './getURL'
 
 const defaultOpenGraph: Metadata['openGraph'] = {
   type: 'website',
-  description: 'Built with UltimaPress.',
+  description: 'Built with VWebPress.',
   images: [
     {
       url: `${getServerSideURL()}/og-default.webp`,
     },
   ],
-  siteName: 'UltimaPress',
-  title: 'UltimaPress',
+  siteName: 'VWebPress',
+  title: 'VWebPress',
 }
 
 export const mergeOpenGraph = (og?: Metadata['openGraph']): Metadata['openGraph'] => {

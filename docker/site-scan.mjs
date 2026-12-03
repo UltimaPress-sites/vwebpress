@@ -31,7 +31,7 @@ const TOOLS = {
       sha256: 'efe799aaa3627db683b43f00c9c210aea0b75c00cc8f0a0f0434d12bb3ddde5a',
     },
   },
-  // ZAP needs Java. Temurin JRE built for Alpine Linux, which the UltimaPress image uses.
+  // ZAP needs Java. Temurin JRE built for Alpine Linux, which the VWebPress image uses.
   java: {
     version: '21.0.13+9',
     x64: {
@@ -163,9 +163,9 @@ const countTemplates = (dir) => {
 }
 
 /**
- * Results that are known not to be problems on UltimaPress.
+ * Results that are known not to be problems on VWebPress.
  *   hide:   false alarms, not shown at all
- *   accept: true, but a choice UltimaPress makes on purpose; shown collapsed with the reason
+ *   accept: true, but a choice VWebPress makes on purpose; shown collapsed with the reason
  */
 const ACCEPTED_CSP =
   'Script and style rules are kept open on purpose so your embeds, analytics, Turnstile and own code snippets keep working. The policy still blocks other sites from framing your pages, plugins, and changes to the page address.'
@@ -324,7 +324,7 @@ export function createSiteScan({ dataDir, target, busy, log }) {
       '',
     ].join('\n')
     fs.writeFileSync(path.join(work, 'plan.yaml'), plan)
-    // Java runs ZAP directly: its zap.sh start script needs bash, which the UltimaPress image
+    // Java runs ZAP directly: its zap.sh start script needs bash, which the VWebPress image
     // (Alpine Linux) does not have.
     const r = await run(
       JAVA,

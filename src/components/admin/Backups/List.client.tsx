@@ -96,7 +96,7 @@ export function BackupList({ initial }: { initial: BackupInfo[] }) {
         <div style={{ padding: 16, borderRadius: 10, background: 'var(--theme-elevation-50)', border: '1px solid var(--theme-elevation-150)', marginBottom: 24, maxWidth: 720 }}>
           <p style={{ margin: '0 0 12px', lineHeight: 1.6 }}>
             Moving a site here, or keeping your demo site? Choose the file you got from <strong>Download</strong> on another
-            UltimaPress site. It is checked and added to the list below, and nothing changes until you restore it.
+            VWebPress site. It is checked and added to the list below, and nothing changes until you restore it.
           </p>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
             <input type="file" accept=".tar,application/x-tar" onChange={(e) => setFile(e.target.files?.[0] || null)} />
